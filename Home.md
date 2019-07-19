@@ -1,4 +1,6 @@
 **For animal/alien race modders:**  
+In order for custom pawns to be able to gain adrenaline, they must have a HediffGiverSetDef that includes a hediffGiver with the class ``Adrenaline.HediffGiver_Adrenaline``
+
 This mod also adds a DefModExtension called ``ExtraRaceProperties`` which can be used to modify the rates at which certain pawn types gain and lose adrenaline. If you want to integrate an Adrenaline patch into your mod, you can copy-paste the following XML patch and adapt it as you need to:
 
 ```xml
