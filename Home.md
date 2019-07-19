@@ -1,0 +1,23 @@
+**For animal/alien race modders:**  
+This mod also adds a DefModExtension called ``ExtraRaceProperties`` which can be used to modify the rates at which certain pawn types gain and lose adrenaline. If you want to integrate an Adrenaline patch into your mod, you can copy-paste the following XML patch and adapt it as you need to:
+
+```xml
+<Operation Class="PatchOperationFindMod">
+    <mods>
+        <li>[XND] Adrenaline</li>
+    </mods>
+    <match Class="PatchOperationAddModExtension">
+        <xpath>/Defs/ThingDef[defName="YourRaceDef"]</xpath>
+        <value>
+            <li Class="Adrenaline.ExtraRaceProperties">
+                <adrenalineGainFactor>1</adrenalineGainFactor>
+                <adrenalineLossFactor>1</adrenalineLossFactor>
+            </li>
+        </value>
+    </match>
+</Operation>
+```
+
+**adrenalineGainFactor:** When a pawn gains adrenaline either over time or whenever they take damage, the amount of severity the Adrenaline hediff gains is multiplied by this value
+
+**adrenalineLossFactor:** When a pawn loses adrenaline over time, the amount of adrenaline lost is multiplied by this value
