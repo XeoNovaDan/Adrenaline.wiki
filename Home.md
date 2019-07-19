@@ -12,7 +12,8 @@ This mod also adds a DefModExtension called ``ExtraRaceProperties`` which can be
         <xpath>/Defs/ThingDef[defName="YourRaceDef"]</xpath>
         <value>
             <li Class="Adrenaline.ExtraRaceProperties">
-                <adrenalineGainFactor>1</adrenalineGainFactor>
+                <adrenalineGainFactorNatural>1</adrenalineGainFactorNatural>
+                <adrenalineGainFactorArtificial>1</adrenalineGainFactorArtificial>
                 <adrenalineLossFactor>1</adrenalineLossFactor>
             </li>
         </value>
@@ -20,6 +21,8 @@ This mod also adds a DefModExtension called ``ExtraRaceProperties`` which can be
 </Operation>
 ```
 
-**adrenalineGainFactor:** When a pawn gains adrenaline either over time or whenever they take damage, the amount of severity the Adrenaline hediff gains is multiplied by this value. If this value is 0 or below, the pawn will not only never produce adrenaline but will also never be able to gain the ``AdrenalineJunkie`` trait.
+**adrenalineGainFactorNatural:** When a pawn gains adrenaline either over time or whenever they take damage, the amount of severity the Adrenaline hediff gains is multiplied by this value.
+
+**adrenalineGainFactorArtificial:** When adrenaline is injected into a pawn, the amount of severity the Adrenaline hediff gains is multiplied by this value.
 
 **adrenalineLossFactor:** When a pawn loses adrenaline over time, the amount of adrenaline lost is multiplied by this value
