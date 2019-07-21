@@ -6,7 +6,7 @@ This mod also adds a DefModExtension called ``ExtendedRaceProperties`` which can
 ```xml
 <Operation Class="PatchOperationFindMod">
     <mods>
-        <li>[XND] Adrenaline</li>
+        <li>[XND] Adrenaline!</li>
     </mods>
     <match Class="PatchOperationAddModExtension">
         <xpath>/Defs/ThingDef[defName="YourRaceDef"]</xpath>
