@@ -27,8 +27,8 @@ This mod also adds a DefModExtension called ``ExtendedRaceProperties`` which can
 
 **adrenalineCrashHediff:** When a pawn gets an adrenaline crash, they gain a hediff with this HediffDef. Alternatively, you can make this empty and the pawn will never get an adrenaline crash.
 
-**adrenalineGainFactorNatural:** When a pawn gains adrenaline either over time or whenever they take damage, the amount of severity the Adrenaline hediff gains is multiplied by this value.
+**adrenalineGainFactorNatural:** When a pawn gains adrenaline either over time or whenever they take damage, the amount of severity the adrenalineRushHediff gains is multiplied by this value.
 
-**adrenalineGainFactorArtificial:** When adrenaline is injected into a pawn, the amount of severity the Adrenaline hediff gains is multiplied by this value.
+**adrenalineGainFactorArtificial:** When adrenaline is injected into a pawn, the amount of severity the adrenalineRushHediff gains is multiplied by this value.
 
 **adrenalineLossFactor:** When a pawn loses adrenaline over time, the amount of adrenaline lost is multiplied by this value
