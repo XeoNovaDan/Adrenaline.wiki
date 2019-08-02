@@ -27,7 +27,7 @@ This allows you to define whether or not an adrenaline-giving consumable can be 
 **downedIngestGizmoNoneNearby:** The message that gets shown in the top-left corner when you try to make a pawn consume the adrenaline-giving consumable but there is none of that consumable adjacent to the downed pawn.
 
 ## Boilerplate
-The following boilerplate XML forms the basis of an adrenaline-giving consumable:
+The following copy-paste-adaptable XML forms the basis of an adrenaline-giving consumable:
 
 ```xml
 <ThingDef ParentName="MakeableDrugBase">
