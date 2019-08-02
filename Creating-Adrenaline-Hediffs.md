@@ -53,6 +53,8 @@ Here is some boilerplate XML that forms the basis of an adrenaline rush HediffDe
 
 **baseSeverityLossPerDay:** When a pawn's adrenaline rush hediff's severity is greater than its target severity, this is the baseline rate at which severity will drop in order to fall back to its target severity.
 
+**stages:** You can use the stages within ``HediffDefExtension`` to define extra effects for each stage of any hediff - though for now this only allows for melee damage multipliers. It is important that the number of ``li`` tags within ``HediffDefExtension.stages`` matches the number of ``li`` tags within the actual HediffDef stages, even if there is nothing between the tags.
+
 ## Adrenaline Crash
 Generally as soon as a pawn gets as an adrenaline rush hediff, the game will also immediately try to give them an adrenaline crash hediff (if one exists for the pawn in question). If a pawn doesn't have an adrenaline rush hediff, they can't have an adrenaline crash hediff either.
 
