@@ -9,7 +9,7 @@ Animals perceive threat significance based on other pawns' body sizes and wounds
 
 An adrenaline rush hediff *must* have ``Adrenaline.Hediff_AdrenalineRush`` as its ``hediffClass``, or a class that inherits from it.
 
-Here is some boilerplate XML that forms the basis of an adrenaline rush HediffDef:
+Here is some copy-paste-adaptable XML that forms the basis of an adrenaline rush HediffDef:
 
 ```xml
 <HediffDef>
@@ -62,7 +62,7 @@ Due to the mostly immediate nature of how the game gives a pawn an adrenaline cr
 
 An adrenaline rush hediff *must* have ``Adrenaline.Hediff_AdrenalineCrash`` as its ``hediffClass``, or a class that inherits from it.
 
-Here is some boilerplate XML that forms the basis of an adrenaline crash HediffDef:
+Here is some copy-paste-adaptable XML that forms the basis of an adrenaline crash HediffDef:
 
 ```xml
 <HediffDef>
