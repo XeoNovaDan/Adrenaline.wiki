@@ -1,7 +1,11 @@
-## Adrenaline Rush
-When a pawn perceives any threats or feels pain from attacks, the game will try to add an Adrenaline Rush hediff to that pawn, with the hediff to be added being defined in ``ExtendedRaceProperties`` ([more info on that here](https://github.com/XeoNovaDan/Adrenaline/wiki/Customising-A-Pawn's-Adrenaline-Characteristics)).
+For examples of adrenaline hediffs, see the XML for [Adrenaline Rush](https://github.com/XeoNovaDan/Adrenaline/blob/master/1.0/Defs/HediffDefs/Hediffs_Global_Misc.xml#L4L166) and [Adrenaline Crash](https://github.com/XeoNovaDan/Adrenaline/blob/master/1.0/Defs/HediffDefs/Hediffs_Global_Misc.xml#L168L257).
 
-What a pawn perceives as a threat depends on its intelligence: Animals only perceive other pawns as threats, but ToolUsers and Humanlikes can also perceive turrets as threats. Similarly, the 'significance' of a threat is determined differently, where threat significance determines what severity the adrenaline rush hediff goes to, how quickly the severity increases and how slowly it drops off. Animals perceive threat significance based on other pawns' body sizes and wounds compared to their own; ToolUsers and Humanlikes base threat significance on the ``combatPower`` ratings for pawns as well as wounds and life stage's ``bodySizeFactor``, and a fraction of the baseline market value for turrets. A threat that a pawn considers as 'equal' to themselves has a threat significance of 1.
+## Adrenaline Rush
+When a pawn perceives any threats or feels pain from attacks, the game will try to add an Adrenaline Rush hediff to that pawn (if one exists for the pawn in question), with the hediff to be added being defined in ``ExtendedRaceProperties`` ([more info on that here](https://github.com/XeoNovaDan/Adrenaline/wiki/Customising-A-Pawn's-Adrenaline-Characteristics)).
+
+What a pawn perceives as a threat depends on its intelligence: Animals only perceive other pawns as threats, but ToolUsers and Humanlikes can also perceive turrets as threats. Similarly, the 'significance' of a threat is determined differently, where threat significance determines what severity the adrenaline rush hediff goes to, how quickly the severity increases and how slowly it drops off.
+
+Animals perceive threat significance based on other pawns' body sizes and wounds compared to their own; ToolUsers and Humanlikes base threat significance on the ``combatPower`` ratings for pawns as well as wounds and life stage's ``bodySizeFactor``, and a fraction of the baseline market value for turrets. A threat that a pawn considers as 'equal' to themselves has a threat significance of 1.
 
 An adrenaline rush hediff *must* have ``Adrenaline.Hediff_AdrenalineRush`` as its ``hediffClass``, or a class that inherits from it.
 
@@ -39,17 +43,24 @@ Here is some boilerplate XML that forms the basis of an adrenaline rush HediffDe
 </HediffDef>
 ```
 
-**targetSeverityPerTotalThreatSignificance:** Determines what severity the adrenaline rush hediff will target over time (``TargetSeverity``), based on the total perceived significance of a threat (``totalThreatSignificance``) by a pawn. The baseline target severity is this value multiplied by the ``totalThreatSignificance`` when ``totalThreatSignificance`` is less than or equal to 1, or this value multiplied by the square root of ``totalThreatSignificance`` when ``totalThreatSignificance`` is greater than 1.
+**targetSeverityPerTotalThreatSignificance:** Determines what severity the adrenaline rush hediff will target over time, based on the total perceived significance of a threat by a pawn. The baseline target severity is this value multiplied by the total threat significance when total threat significance is less than or equal to 1, or this value multiplied by the square root of total threat significance when it is greater than 1.
 
 **targetSeverityPerRecentPainFelt:** The ``TargetSeverity`` of the adrenaline rush hediff will be increased by this value multiplied by how much pain a pawn has felt within the past half of an ingame hour (1250 ticks, or ~22 seconds).
 
-**baseSeverityGainPerDay:** The baseline amount of severity that the adrenaline rush hediff will gain per ingame day. This value is ultimately multiplied by the sum of the square root of the ``totalThreatSignificance`` and a value based on ``severityGainFactorOffsetPerRecentPainFelt``.
+**baseSeverityGainPerDay:** The baseline amount of severity that the adrenaline rush hediff will gain per ingame day.
 
 **severityGainFactorOffsetPerRecentPainFelt:** The multiplier applied to ``baseSeverityGainPerDay`` when determining the final severity gain per day is increased by this value multiplied by how much pain the pawn has felt within the past half of an ingame hour.
 
-**baseSeverityLossPerDay:** When a pawn's adrenaline rush hediff's severity is greater than its ``TargetSeverity``, this is the baseline rate at which severity will drop in order to fall back to its ``TargetSeverity``. The final severity loss rate is this value multiplied by a value based on ``totalThreatSignificance``  and the ``severityGainFactorOffsetPerRecentPainFelt`.
+**baseSeverityLossPerDay:** When a pawn's adrenaline rush hediff's severity is greater than its target severity, this is the baseline rate at which severity will drop in order to fall back to its target severity.
 
 ## Adrenaline Crash
+Generally as soon as a pawn gets as an adrenaline rush hediff, the game will also immediately try to give them an adrenaline crash hediff (if one exists for the pawn in question). If a pawn doesn't have an adrenaline rush hediff, they can't have an adrenaline crash hediff either.
+
+Due to the mostly immediate nature of how the game gives a pawn an adrenaline crash hediff, it is advisable to make the first stage include ``initialHidden`` and have it be asymptomatic. This is ultimately your call though.
+
+An adrenaline rush hediff *must* have ``Adrenaline.Hediff_AdrenalineCrash`` as its ``hediffClass``, or a class that inherits from it.
+
+Here is some boilerplate XML that forms the basis of an adrenaline crash HediffDef:
 
 ```xml
 <HediffDef>
@@ -66,7 +77,7 @@ Here is some boilerplate XML that forms the basis of an adrenaline rush HediffDe
         <li Class="Adrenaline.HediffDefExtension">
             <adrenalineCrash>
                 <!-- Using Adrenaline Crash's numbers here for reference -->
-                <attainableSeverityPerAdrenalineRushHediffSeverityPerHour>0.5</attainableSeverityPerAdrenalineRushHediffSeverityPerHour>
+                <targetSeverityGainPerAdrenalineRushHediffSeverityPerHour>0.5</targetSeverityGainPerAdrenalineRushHediffSeverityPerHourr>
                 <baseSeverityGainPerDay>3</baseSeverityGainPerDay>
                 <baseTicksAtPeakSeverityBeforeSeverityLoss>30000</baseTicksAtPeakSeverityBeforeSeverityLoss>
                 <baseSeverityLossPerDay>0.5</baseSeverityLossPerDay>
@@ -75,3 +86,11 @@ Here is some boilerplate XML that forms the basis of an adrenaline rush HediffDe
     </modExtensions>
 </HediffDef>
 ```
+
+**targetSeverityGainPerAdrenalineRushHediffSeverityPerHour:** Determines the target severity of the adrenaline crash hediff. Target severity for adrenaline crashes is cumulative, and is based on the severity of the pawn's accompanying adrenaline rush hediff multiplied by this value (e.g. if this value is 0.5 and the pawn's adrenaline rush hediff's severity is 0.6, the target severity will increase by 0.3 per ingame hour).
+
+**baseSeverityGainPerDay:** Determines the rate at which the adrenaline crash hediff's severity increases.
+
+**baseTicksAtPeakSeverityBeforeSeverityLoss:** Determines how long the adrenaline crash stays at peak severity before dropping in severity. The final peak severity duration is this value multiplied by the peak severity.
+
+**baseSeverityLossPerDay:** Determines the rate at which the adrenaline crash hediff's severity decreases.
