@@ -70,7 +70,7 @@ To define ``CompProperties_AdrenalineTracker``, you can copy-paste the following
 
             <!-- Add CompProperties -->
             <li Class="PatchOperationAdd">
-                <xpath>/Defs/ThingDef[defName="YourRaceDef"]</xpath>
+                <xpath>/Defs/ThingDef[defName="YourRaceDef"]/comps</xpath>
                 <value>
                     <!-- These are the default values that the game would normally use -->
                     <comps>
