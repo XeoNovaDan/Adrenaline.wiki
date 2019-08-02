@@ -11,6 +11,8 @@ This is functionally similar to IngestionOutcomeDoer_GiveHediff but includes cod
 
 **adrenalineHediffDurationOffset:** The severity of the adrenaline rush hediff will be prevented from dropping for this many ticks per thing consumed.
 
+[C# Source for IngestionOutcomeDoer_Adrenaline](https://github.com/XeoNovaDan/Adrenaline/blob/master/Source/Adrenaline/IngestionOutcomeDoer_Adrenaline.cs)
+
 ## ThingDefExtension
 This allows you to define whether or not an adrenaline-giving consumable can be consumed by a pawn while they are downed, as well as the appearance of gizmo for consuming that particular thing. Gizmos are buttons that show up along the bottom of the screen when selecting anything on the map (e.g. the 'Draft' button when selecting one of your pawns).
 
