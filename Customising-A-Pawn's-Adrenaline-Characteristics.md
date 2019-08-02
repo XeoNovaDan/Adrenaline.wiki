@@ -41,15 +41,52 @@ While a pawn has an adrenaline rush, the game will continuously add the severity
 
 With ``CompProperties_AdrenalineTracker``, you can define how high the game will allow the ``cumulativeAdrenalineRushSeverity`` to get before the pawn stops naturally producing adrenaline. Just like with ``ExtendedRaceProperties``, if a pawn's ThingDef doesn't have ``CompProperties_AdrenalineTracker``, the game will use a set of default values instead.
 
-The following boilerplate XML can be used to define ``CompProperties_AdrenalineTracker``:
+To define ``CompProperties_AdrenalineTracker``, you can copy-paste the following XML patch and adapt it as you need to:
 ```xml
-<comps>
-    <!-- These are the default values that the game would normally use -->
-    <li Class="Adrenaline.CompProperties_AdrenalineTracker">
-        <maxCumulativeAdrenalineRushSeverity>5000</maxCumulativeAdrenalineRushSeverity>
-        <cumulativeAdrenalineRushSeverityFallPerDay>3200</cumulativeAdrenalineRushSeverityFallPerDay>
-    </li>
-</comps>
+<Operation Class="PatchOperationFindMod">
+    <mods>
+        <li>[XND] Adrenaline!</li>
+    </mods>
+    <match Class="PatchOperationSequence">
+        <success>Always</success>
+        <operations>
+
+            <!-- Add comps to the Race's ThingDef if it hasn't been added already -->
+            <li Class="PatchOperationSequence">
+                <success>Always</success>
+                <operations>
+                    <li Class="PatchOperationTest">
+                        <xpath>/Defs/ThingDef[defName="YourRaceDef"]/comps</xpath>
+                        <success>Invert</success>
+                    </li>
+                    <li Class="PatchOperationAdd">
+                        <xpath>/Defs/ThingDef[defName="YourRaceDef"]</xpath>
+                        <value>
+                            <comps/>
+                        </value>
+                    </li>
+                </operations>
+            </li>
+
+            <!-- Add CompProperties -->
+            <li Class="PatchOperationAdd">
+                <xpath>/Defs/ThingDef[defName="YourRaceDef"]</xpath>
+                <value>
+                    <!-- These are the default values that the game would normally use -->
+                    <comps>
+                        <li Class="Adrenaline.CompProperties_AdrenalineTracker">
+                            <maxCumulativeAdrenalineRushSeverity>5000</maxCumulativeAdrenalineRushSeverity>
+                            <cumulativeAdrenalineRushSeverityFallPerDay>3200</cumulativeAdrenalineRushSeverityFallPerDay>
+                        </li>
+                    </comps>
+                </value>
+            </li>
+
+        </operations>
+    </match>
+</Operation>
+
+        
 ```
 
 **maxCumulativeAdrenalineRushSeverity:** How high the ``cumulativeAdrenalineRushSeverity`` can go before the pawn stops naturally producing adrenaline. This and the ``cumulativeAdrenalineRushSeverity`` are also factored into an adrenaline rush hediff's target severity, the rate at which severity is gained and the rate at which severity falls.
