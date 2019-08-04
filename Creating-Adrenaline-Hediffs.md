@@ -80,9 +80,10 @@ Here is some copy-paste-adaptable XML that forms the basis of an adrenaline cras
             <adrenalineCrash>
                 <!-- Using Adrenaline Crash's numbers here for reference -->
                 <targetSeverityGainPerAdrenalineRushHediffSeverityPerHour>0.5</targetSeverityGainPerAdrenalineRushHediffSeverityPerHourr>
+                <severityGainDelay>2500</severityGainDelay>
                 <baseSeverityGainPerDay>3</baseSeverityGainPerDay>
-                <baseTicksAtPeakSeverityBeforeSeverityLoss>30000</baseTicksAtPeakSeverityBeforeSeverityLoss>
-                <baseSeverityLossPerDay>0.5</baseSeverityLossPerDay>
+                <baseTicksAtPeakSeverityBeforeSeverityLoss>20000</baseTicksAtPeakSeverityBeforeSeverityLoss>
+                <baseSeverityLossPerDay>0.7</baseSeverityLossPerDay>
             </adrenalineCrash>
         </li>
     </modExtensions>
@@ -91,8 +92,10 @@ Here is some copy-paste-adaptable XML that forms the basis of an adrenaline cras
 
 **targetSeverityGainPerAdrenalineRushHediffSeverityPerHour:** Determines the target severity of the adrenaline crash hediff. Target severity for adrenaline crashes is cumulative, and is based on the severity of the pawn's accompanying adrenaline rush hediff multiplied by this value (e.g. if this value is 0.5 and the pawn's adrenaline rush hediff's severity is 0.6, the target severity will increase by 0.3 per ingame hour).
 
+**severityGainDelay:** The delay in ticks before the hediff's severity starts to increase after being added.
+
 **baseSeverityGainPerDay:** Determines the rate at which the adrenaline crash hediff's severity increases.
 
-**baseTicksAtPeakSeverityBeforeSeverityLoss:** Determines how long the adrenaline crash stays at peak severity before dropping in severity. The final peak severity duration is this value multiplied by the peak severity.
+**baseTicksAtPeakSeverityBeforeSeverityLoss:** Determines how long the adrenaline crash stays at peak severity before dropping in severity. The final peak severity duration is this value multiplied by the peak severity. An ingame day has 60000 ticks for reference
 
 **baseSeverityLossPerDay:** Determines the rate at which the adrenaline crash hediff's severity decreases.
