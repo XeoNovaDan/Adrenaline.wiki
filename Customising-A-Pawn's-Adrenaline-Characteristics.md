@@ -37,9 +37,9 @@ This mod also adds a DefModExtension called ``ExtendedRaceProperties`` which can
 **adrenalineLossFactor:** When a pawn loses adrenaline over time, the amount of adrenaline lost is multiplied by this value
 
 ## CompAdrenalineTracker
-While a pawn has an adrenaline rush, the game will continuously add the severity of that adrenaline rush hediff to a ``CompAdrenalineTracker`` that the pawn has, with the value being stored as ``cumulativeAdrenalineRushSeverity``. This also gets continuously subtracted from when the pawn doesn't have an adrenaline rush hediff.
+While a pawn has an adrenaline rush, the game will continuously add the severity gain factor of that adrenaline rush hediff to a ``CompAdrenalineTracker`` that the pawn has, with the value being stored as ``adrenalineProduced``. This also gets continuously subtracted from when the pawn doesn't have an adrenaline rush hediff. This affects the pawn's 'Adrenaline production' stat.
 
-With ``CompProperties_AdrenalineTracker``, you can define how high the game will allow the ``cumulativeAdrenalineRushSeverity`` to get before the pawn stops naturally producing adrenaline. Just like with ``ExtendedRaceProperties``, if a pawn's ThingDef doesn't have ``CompProperties_AdrenalineTracker``, the game will use a set of default values instead.
+With ``CompProperties_AdrenalineTracker``, you can define how high the game will allow the ``adrenalineProduced`` to get before the pawn stops naturally producing adrenaline. Just like with ``ExtendedRaceProperties``, if a pawn's ThingDef doesn't have ``CompProperties_AdrenalineTracker``, the game will use a set of default values instead.
 
 To define ``CompProperties_AdrenalineTracker``, you can copy-paste the following XML patch and adapt it as you need to:
 ```xml
@@ -75,8 +75,8 @@ To define ``CompProperties_AdrenalineTracker``, you can copy-paste the following
                     <!-- These are the default values that the game would normally use -->
                     <comps>
                         <li Class="Adrenaline.CompProperties_AdrenalineTracker">
-                            <maxCumulativeAdrenalineRushSeverity>5000</maxCumulativeAdrenalineRushSeverity>
-                            <cumulativeAdrenalineRushSeverityFallPerDay>3200</cumulativeAdrenalineRushSeverityFallPerDay>
+                            <adrenalineProductionCapacity>10000</adrenalineProductionCapacity>
+                            <adrenalineProductionRecoveryPerDay>6400</adrenalineProductionRecoveryPerDay>
                         </li>
                     </comps>
                 </value>
@@ -89,8 +89,8 @@ To define ``CompProperties_AdrenalineTracker``, you can copy-paste the following
         
 ```
 
-**maxCumulativeAdrenalineRushSeverity:** How high the ``cumulativeAdrenalineRushSeverity`` can go before the pawn stops naturally producing adrenaline. This and the ``cumulativeAdrenalineRushSeverity`` are also factored into an adrenaline rush hediff's target severity, the rate at which severity is gained and the rate at which severity falls.
+**adrenalineProductionCapacity:** How high the ``adrenalineProduced`` can go before the pawn stops naturally producing adrenaline.
 
-**cumulativeAdrenalineRushSeverityFallPerDay:** When a pawn doesn't have an adrenaline rush hediff, the ``cumulativeAdrenalineRushSeverity`` will fall by this amount per ingame day.
+**adrenalineProductionRecoveryPerDay:** When a pawn doesn't have an adrenaline rush hediff, the ``adrenalineProduced`` will fall by this amount per ingame day.
 
 [C# Source for CompAdrenalineTracker](https://github.com/XeoNovaDan/Adrenaline/blob/master/Source/Adrenaline/CompAdrenalineTracker.cs)
